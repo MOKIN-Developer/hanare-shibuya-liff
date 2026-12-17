@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ご予約 | 犬猫生活 トリミングサロン</title>
+<style>
+:root{--bg:#f4f5f7;--surface:#fff;--surface-2:#fafafa;--text:#16181d;--text-mute:#6b7280;--border:#e3e5e9;--accent:#2f6f5e;--accent-sub:#e8f1ee;--header-bg:#1f2937;--header-fg:#fff;--shadow:0 1px 2px rgba(16,18,24,.06),0 4px 12px rgba(16,18,24,.05);--radius:14px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif;font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
+.app-header{position:sticky;top:0;z-index:20;background:var(--header-bg);color:var(--header-fg);padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px)*0);padding-top:calc(14px + env(safe-area-inset-top,0px));display:flex;align-items:center;gap:12px}
+.app-header h1{margin:0;font-size:16px;font-weight:700;letter-spacing:.01em;line-height:1.35;flex:1;min-width:0}
+@media(max-width:380px){.app-header h1{font-size:15px}}
+.app-header .back{color:var(--header-fg);text-decoration:none;font-size:14px;opacity:.85;white-space:nowrap;display:inline-flex;align-items:center;min-height:40px;padding:0 8px;margin:-10px 0 -10px -8px}
+.app-header .back:active{opacity:.5}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px calc(40px + env(safe-area-inset-bottom,0px))}
+.form-wrap{padding-bottom:calc(60px + env(safe-area-inset-bottom,0px))}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:16px}
+.panel-title{display:flex;align-items:baseline;gap:8px;margin:0 0 14px;font-size:14px;font-weight:700}
+.label{display:block;margin-bottom:5px;font-size:12.5px;font-weight:700;color:var(--text-mute)}
+.input{width:100%;box-sizing:border-box;font-family:inherit;font-size:16px;line-height:1.4;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 12px;appearance:none;-webkit-appearance:none}
+.input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-sub)}
+.hint{display:block;margin-top:4px;font-size:11px;color:var(--text-mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;font-size:15px;font-weight:700;border-radius:12px;padding:13px 18px;border:1px solid transparent;cursor:pointer;text-decoration:none;transition:opacity .12s ease}
+.btn--block{width:100%}
+.btn--lg{padding:16px 18px;font-size:16px}
+.btn--primary{background:var(--accent);color:#fff}
+.btn--primary:active{opacity:.82}
+.btn--ghost{background:var(--surface);color:var(--accent);border-color:var(--border)}
+.btn--ghost:active{background:var(--accent-sub)}
+.btn:disabled{opacity:.5;cursor:default}
+.alert{border-radius:10px;padding:12px 14px;font-size:13.5px;line-height:1.6;margin-bottom:14px}
+.alert--error{background:#fdecea;color:#8f2f24;border:1px solid #f3c4bd}
+.overlay{position:fixed;inset:0;background:var(--bg);z-index:55;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:22px 16px calc(22px + env(safe-area-inset-bottom,0px))}
+.overlay-card{max-width:480px;margin:0 auto}
+.overlay-title{margin:0 0 4px;font-size:19px}
+.overlay-lead{margin:0 0 18px;font-size:13px;color:var(--text-mute)}
+.done-screen{position:fixed;inset:0;background:var(--bg);z-index:60;overflow-y:auto;padding:28px 16px calc(28px + env(safe-area-inset-bottom,0px))}
+.done-card{max-width:420px;margin:0 auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:28px 20px 20px;text-align:center}
+.done-icon{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:var(--accent-sub);color:var(--accent);display:grid;place-items:center;font-size:28px;font-weight:700}
+.done-card h2{margin:0 0 18px;font-size:18px}
+.done-list{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;text-align:left;margin:0 0 22px;font-size:13.5px}
+.done-list dt{color:var(--text-mute);white-space:nowrap}
+.done-list dd{margin:0;font-weight:700;word-break:break-all}
+.done-card .btn{margin-top:8px}
+.notice{background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);padding:24px 18px;color:var(--text-mute);font-size:14px;text-align:center}
+[hidden]{display:none!important}
+.lead{margin:0 0 12px;font-size:13px;line-height:1.75;color:var(--text-mute)}
+.panel .lead{margin:-2px 0 12px}
+.hd{display:flex;align-items:center;gap:10px}
+.hd .step{margin-left:auto;font-size:12.5px;opacity:.8;white-space:nowrap}
+.choice{display:flex;align-items:center;gap:10px}
+.choice input{width:20px;height:20px;flex:0 0 auto;accent-color:var(--accent)}
+.choice label{flex:1;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:15px;line-height:1.5;cursor:pointer}
+.choice .sub{font-size:13px;color:var(--text-mute);font-weight:400}
+.choice .amt{font-size:13px;color:var(--text-mute);white-space:nowrap}
+.cat{margin:12px 0 2px;font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.04em}
+.cat:first-of-type{margin-top:0}
+.rule{height:1px;background:var(--border);margin:10px 0 0}
+.kv{display:flex;align-items:baseline;gap:12px;padding:9px 0;border-top:1px solid var(--border)}
+.kv:first-child{border-top:0;padding-top:0}
+.kv dt{flex:0 0 76px;font-size:12.5px;color:var(--text-mute);margin:0}
+.kv dd{flex:1;margin:0;text-align:right;font-size:15px;line-height:1.7;word-break:break-word}
+.kv dd.big{font-size:20px;font-weight:800}
+.total-row{display:flex;align-items:baseline;justify-content:space-between}
+.total-row b{font-size:16px}
+.cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.cal-nav button{width:44px;height:44px;border-radius:9px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:15px;cursor:pointer}
+.cal-nav button:disabled{opacity:.35;cursor:default}
+.cal-nav .ym{font-size:16px;font-weight:700}
+.dow,.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.dow{font-size:11.5px;color:var(--text-mute);margin-bottom:4px}
+.cal button{padding:7px 0 5px;border:0;background:none;color:var(--text);font-size:12.5px;line-height:1.2;border-radius:8px;cursor:pointer;min-height:58px}
+.cal button[disabled]{color:var(--text-mute);opacity:.45;cursor:default}
+.cal .mk{display:block;font-size:25px;line-height:1.05;font-weight:700;margin-top:2px}
+.cal .ok{color:var(--accent)}.cal .few{color:#9a6b00}.cal .no{color:#b4483c}
+.cal button[aria-pressed="true"]{background:var(--accent);color:#0e2620;font-weight:700}
+.cal button[aria-pressed="true"] .mk{color:inherit}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.slots button{min-height:46px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:10px;font-size:14.5px;cursor:pointer}
+.slots button[aria-pressed="true"]{background:var(--accent);color:#0e2620;border-color:var(--accent);font-weight:700}
+.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.chips--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.chips button{min-height:46px;border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:10px;font-size:14px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--accent);color:#0e2620;border-color:var(--accent);font-weight:700}
+.tip{background:var(--ghost);border:1px solid var(--border);border-radius:12px;padding:14px;font-size:12.5px;line-height:1.8;color:var(--text-mute)}
+.tip b{color:var(--text)}
+.tip hr{border:0;border-top:1px solid var(--border);margin:10px 0}
+.tip-head{font-size:13.5px;font-weight:700;color:var(--text);margin-bottom:6px}
+.next-card b{display:block;font-size:17px;font-weight:700;margin:2px 0 4px}
+.mlist{margin:0;padding:0;list-style:none}
+.mlist li{position:relative;padding-left:14px;line-height:1.8}
+.mlist li::before{content:"・";position:absolute;left:0;color:var(--text-mute)}
+.kv dd .mlist li{text-align:right;padding-left:0}
+.kv dd .mlist li::before{content:none}
+@media(max-width:340px){.kv dd .mlist li{text-align:left}}
+#backToDate,#dateBack{margin-top:12px}
+#s-my>.btn,#s-my .panel,#s-my .notice{margin-bottom:20px}
+#s-my>div:empty{display:none}
+#s-my>.btn:last-child{margin-bottom:0}
+.row-btns{display:flex;gap:8px;margin-top:10px}
+.row-btns .btn{flex:1}
+.danger{color:#b4483c!important}
+.sticky-sum{position:sticky;bottom:0;background:var(--bg);padding:10px 0 0;border-top:1px solid var(--border);margin-top:4px}
+.btn--line{background:#06C755;color:#fff;border-color:#06C755;font-weight:700}
+.btn--line:active{background:#05a848;border-color:#05a848}
+.line-linked{background:var(--ghost);border:1px solid #06C755;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.7;color:var(--text);margin-bottom:16px}
+.line-linked b{color:#06C755}
+.cand-list{margin-top:14px}
+.cand-item{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--ghost);border:1px solid var(--border);border-radius:10px;margin-bottom:8px;font-size:14px;line-height:1.5}
+.cand-item .cand-no{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-sub);border-radius:6px;padding:2px 8px}
+.cand-item .cand-body{flex:1}
+.cand-item .cand-rm{flex:0 0 auto;background:none;border:0;color:#b4483c;font-size:18px;font-weight:700;min-height:36px;padding:0 4px;cursor:pointer}
+@media(max-width:380px){.slots,.chips{grid-template-columns:repeat(3,minmax(0,1fr))}.row-btns{flex-direction:column}}
+@media(max-width:340px){.kv{flex-direction:column;gap:2px}.kv dt{flex:none}.kv dd{text-align:left}}
+</style>
+</head>
+<body>
+
+<header class="app-header">
+  <div class="hd">
+    <a class="back" id="back" href="#" hidden>‹ 戻る</a>
+    <h1 id="title">犬猫生活 トリミング予約</h1>
+    <span class="step" id="step" hidden></span>
+  </div>
+</header>
+
+<main class="wrap form-wrap">
+  <div class="alert alert--error" id="err" hidden></div>
+
+  <section id="s-login" hidden>
+    <section class="panel">
+      <h2 class="panel-title">カルテのご登録をお願いします</h2>
+      <p class="lead">ご予約にはカルテのご登録が必要です。<br>下のボタンからご登録ください。</p>
+      <a class="btn btn--primary btn--block btn--lg" id="goKarte" href="#">カルテを登録する</a>
+    </section>
+  </section>
+
+  <section id="s-my" hidden>
+    <button type="button" class="btn btn--primary btn--block btn--lg" id="toMenu">予約リクエスト</button>
+    <div id="myBookings"></div>
+    <div id="myRequests"></div>
+    <section class="panel">
+      <h2 class="panel-title">わんちゃん</h2>
+      <div id="myDogs"></div>
+    </section>
+    <a class="btn btn--ghost btn--block" id="doLogout" href="#">ログアウト</a>
+  </section>
+
+  <section id="s-menu" hidden>
+    <section class="panel">
+      <div class="total-row"><span class="label" style="margin:0">店舗</span><b id="mStore">—</b></div>
+    </section>
+    <section class="panel" id="dogPick">
+      <h2 class="panel-title">どの子のご予約ですか？</h2>
+      <div id="dogChoices"></div>
+    </section>
+    <section class="panel">
+      <div class="total-row" style="margin-bottom:8px">
+        <span class="label" style="margin:0">メニュー（複数選べます）</span>
+        <span class="hint" style="margin:0" id="mPriceFor">—</span>
+      </div>
+      <div id="menuList"></div>
+      <span class="hint">所要時間はコースの時間です。ケア・エステは時間に加算されません。</span>
+    </section>
+    <section class="panel" id="trimPick">
+      <h2 class="panel-title">担当のご指名（任意）</h2>
+      <div id="trimChoices"></div>
+    </section>
+    <div class="sticky-sum">
+      <section class="panel" style="margin-bottom:10px">
+        <div class="total-row"><span class="label" style="margin:0">合計</span><b id="mTotal">—</b></div>
+      </section>
+      <button type="button" class="btn btn--primary btn--block btn--lg" id="toDate">日時を選ぶ</button>
+    </div>
+  </section>
+
+  <section id="s-date" hidden>
+    <section class="panel" id="prevCands" hidden>
+      <div id="prevCandList"></div>
+    </section>
+    <section class="panel">
+      <div class="cal-nav">
+        <button type="button" id="prevM" aria-label="前の月">‹</button>
+        <span class="ym" id="ym">—</span>
+        <button type="button" id="nextM" aria-label="次の月">›</button>
+      </div>
+      <div class="dow"><div>日</div><div>月</div><div>火</div><div>水</div><div>木</div><div>金</div><div>土</div></div>
+      <div class="cal" id="cal"></div>
+      <span class="hint">○ 空きあり　△ 残りわずか　× 満席　／　ご予約は翌月末まで承ります</span>
+    </section>
+    <section class="panel" id="slotPanel" hidden>
+      <div class="total-row" style="margin-bottom:10px">
+        <span class="label" style="margin:0" id="slotDay">—</span>
+        <span class="hint" style="margin:0" id="slotDur">—</span>
+      </div>
+      <div class="slots" id="slots"></div>
+      <span class="hint">所要時間がおさまる開始時刻だけを出しています。</span>
+    </section>
+    <button type="button" class="btn btn--primary btn--block btn--lg" id="dateNext" disabled>次へ</button>
+    <a class="btn btn--ghost btn--block" id="dateBack" href="#">メニューを選び直す</a>
+  </section>
+
+  <section id="s-confirm" hidden>
+    <section class="panel"><dl id="cfList" style="margin:0"></dl>
+      <p class="hint" style="margin-top:10px">わんちゃんの体重、毛量、被毛の状態（毛玉・もつれの有無）によって、追加料金が発生する場合がございます。</p>
+    </section>
+    <section class="panel">
+      <div class="field" style="margin:0">
+        <label class="label" for="msg">ご要望・ご連絡事項（任意）</label>
+        <textarea id="msg" class="input" rows="3" placeholder="例： 顔まわりは短めでお願いします"></textarea>
+      </div>
+    </section>
+    <div class="tip" style="margin-bottom:16px">
+      <div class="tip-head">ご予約にあたってのお願い</div>
+      ご利用は事前予約制です。前日までにご連絡がなく、予約時間を10分経過してもご来店がない場合、当店よりお電話にてご連絡いたします。ご連絡がつかない場合は自動キャンセルとなります。
+      <hr>持病や服薬中の場合は、ご予約時およびカウンセリング時に必ずお知らせください。
+      <hr>初回ご来店時は、飼い主様の身分証明書（運転免許証・マイナンバーカード等）と、狂犬病および混合ワクチンの接種証明書（原本・接種から1週間以上経過・1年以内）が必要です。
+    </div>
+    <button type="button" class="btn btn--primary btn--block btn--lg" id="doBook">上記に同意してリクエストを送信する</button>
+    <a class="btn btn--ghost btn--block" id="backToDate" href="#">日時を選び直す</a>
+  </section>
+</main>
+
+<div id="s-done" class="done-screen" hidden>
+  <div class="done-card">
+    <div class="done-icon" aria-hidden="true">✓</div>
+    <h2 id="doneHead">ご予約を承りました</h2>
+    <p class="lead" id="doneMsg">—</p>
+    <dl id="doneList" style="margin:0 0 16px;text-align:left"></dl>
+    <div class="tip" style="text-align:left">
+      <div class="tip-head">リクエスト後の流れ</div>
+      スタッフがご希望の日時を確認し、LINEまたはお電話にてご連絡いたします。予約はスタッフの確認後に確定となります。
+      <hr>初回ご来店時は、飼い主様の身分証明書と、狂犬病・混合ワクチンの接種証明書（原本）をお持ちください。
+    </div>
+    <button type="button" class="btn btn--primary btn--block" id="doneHome">マイページへ戻る</button>
+  </div>
+</div>
+
+<div class="overlay" id="overlay" hidden>
+  <div class="overlay-card">
+    <h2 class="overlay-title" id="ovTitle">読み込んでいます</h2>
+    <p class="overlay-lead">そのままお待ちください。</p>
+  </div>
+</div>
+
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+var GAS_API = 'https://script.google.com/a/macros/inuneko-seikatsu.co.jp/s/AKfycbxqqZwNOgQ9mivW-R2x1bu0qjCmERB3g2SrSkjwudJSch0WJKzvciDaFb-zD1M_8n1LpA/exec';
+var LIFF_ID = '2012485628-mz1Xh5km';
+
+function gasApi(action, args) {
+  return fetch(GAS_API, {
+    method: 'POST',
+    body: JSON.stringify({ action: action, args: args || [] }),
+    redirect: 'follow'
+  })
+  .then(function (r) {
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    return r.text();
+  })
+  .then(function (text) {
+    var res;
+    try { res = JSON.parse(text); } catch (e) { throw new Error('Invalid response'); }
+    if (res.error) throw new Error(res.error);
+    return res.data;
+  });
+}
+
+var urlParams = new URLSearchParams(location.search);
+var EXTRA = { storeName: urlParams.get('store') || '', lineUserId: '', lineDisplayName: '' };
+var FORM = {};
+var BASEURL = GAS_API;
+
+(function initLiff() {
+  liff.init({ liffId: LIFF_ID }).then(function () {
+    if (!liff.isLoggedIn()) { liff.login(); return; }
+    return liff.getProfile();
+  }).then(function (profile) {
+    if (!profile) return;
+    EXTRA.lineUserId = profile.userId;
+    EXTRA.lineDisplayName = profile.displayName;
+    startBookingApp();
+  }).catch(function (err) {
+    document.getElementById('ovTitle').textContent = 'LINE連携に失敗しました';
+    document.querySelector('.overlay-lead').textContent = err.message || String(err);
+    document.getElementById('overlay').hidden = false;
+  });
+})();
+</script>
+<script>
+function startBookingApp() {
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var LINE_KEY = 'inuneko.book.line';
+  var auth = null;
+  var my   = null;
+  var sel  = { dogId: '', menus: [], trimmer: '', date: '', start: '', candidates: [] };
+  var cat  = null;
+  var cur  = null;
+  var limit = null;
+  var monthCache = {};
+  var candStep = 0;
+
+  var SCREENS = ['login', 'my', 'menu', 'date', 'confirm'];
+  var STORE_NAME = EXTRA.storeName || '';
+  var TITLES  = { login: STORE_NAME ? STORE_NAME + ' トリミング予約' : '犬猫生活 トリミング予約',
+                  my:'マイページ', menu:'予約する',
+                  date:'日時を選ぶ', confirm:'ご予約内容の確認' };
+  var STEPS   = { menu:'1 / 5', confirm:'5 / 5' };
+  var BACKTO  = { menu:'my' };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c];
+    });
+  }
+  function yen(n) { return n === null || n === undefined ? '要相談' : '¥' + Number(n).toLocaleString() + '〜'; }
+  function mlist(items) {
+    var a = (items || []).filter(Boolean);
+    if (!a.length) return '<span class="hint">—</span>';
+    return '<ul class="mlist">' + a.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+  }
+  function hours(min) {
+    var h = Math.floor(min / 60), m = min % 60;
+    return (h ? h + '時間' : '') + (m ? m + '分' : (h ? '' : '0分'));
+  }
+
+  var DATE_TITLES = ['第1希望を選ぶ', '第2希望を選ぶ', '第3希望を選ぶ'];
+  var DATE_STEPS  = ['2 / 5', '3 / 5', '4 / 5'];
+
+  function show(name) {
+    SCREENS.forEach(function (s) { $('s-' + s).hidden = (s !== name); });
+    if (name === 'date') {
+      $('title').textContent = DATE_TITLES[candStep];
+      $('step').textContent  = DATE_STEPS[candStep];
+      $('step').hidden = false;
+      $('back').hidden = false;
+    } else {
+      $('title').textContent = TITLES[name];
+      $('step').textContent  = STEPS[name] || '';
+      $('step').hidden = !STEPS[name];
+      $('back').hidden = !BACKTO[name] && name !== 'confirm';
+    }
+    $('err').hidden = true;
+    window.scrollTo(0, 0);
+  }
+
+  $('back').addEventListener('click', function (e) {
+    e.preventDefault();
+    var now = SCREENS.filter(function (s) { return !$('s-' + s).hidden; })[0];
+    if (now === 'date') {
+      if (candStep > 0) {
+        if (sel.date && sel.start) sel.candidates[candStep] = { date: sel.date, start: sel.start };
+        enterDateStep(candStep - 1);
+      } else { show('menu'); }
+      return;
+    }
+    if (now === 'confirm') { enterDateStep(2); return; }
+    if (BACKTO[now]) show(BACKTO[now]);
+  });
+
+  function busy(on, label) {
+    $('ovTitle').textContent = label || '読み込んでいます';
+    $('overlay').hidden = !on;
+  }
+  function fail(e) {
+    busy(false);
+    var box = $('err');
+    box.textContent = (e && e.message) ? e.message : String(e);
+    box.hidden = false;
+    window.scrollTo(0, 0);
+  }
+  function call(fn, args, ok, label) {
+    busy(true, label);
+    gasApi(fn, args).then(function (res) { busy(false); ok(res); }).catch(fail);
+  }
+
+  var karteUrl = 'https://liff.line.me/2012485628-BLFFlVi8';
+  $('goKarte').href = karteUrl;
+
+  function loadMyPage(lineUserId, keep) {
+    var uid = (typeof lineUserId === 'object' && lineUserId) ? lineUserId.lineUserId : lineUserId;
+    busy(true, 'ログインしています');
+    gasApi('loginByLine', [uid]).then(function (res) {
+      busy(false);
+      auth = {
+        customerId: res.customer.customerId,
+        tel4: (res.customer.mobile || '').replace(/[^0-9]/g, '').slice(-4),
+        lineUserId: uid,
+      };
+      my = res;
+      if (keep) { try { localStorage.setItem(LINE_KEY, JSON.stringify({ lineUserId: uid })); } catch (e) {} }
+      renderMyPage();
+      show('my');
+    }).catch(function (e) {
+      busy(false);
+      try { localStorage.removeItem(LINE_KEY); } catch (err) {}
+      auth = null;
+      show('login');
+      var msg = (e && e.message) || String(e);
+      if (msg.indexOf('カルテが見つかりません') !== -1) {
+        var box = $('err');
+        box.innerHTML = 'カルテのご登録がまだのようです。<br>下の「カルテを登録する」ボタンからご登録ください。';
+        box.hidden = false;
+      } else { fail(e); }
+    });
+  }
+
+  $('doLogout').addEventListener('click', function (e) {
+    e.preventDefault();
+    try { localStorage.removeItem(LINE_KEY); } catch (err) {}
+    auth = null; my = null;
+    if (typeof liff !== 'undefined' && liff.isLoggedIn()) liff.logout();
+    location.reload();
+  });
+
+  function dogById(id) {
+    return (my.dogs.filter(function (d) { return d.dogId === id; })[0]) || null;
+  }
+
+  function renderMyPage() {
+    $('title').textContent = 'マイページ';
+    $('myBookings').innerHTML = my.bookings.map(function (b) {
+      var d = dogById(b.dogId);
+      return '<section class="panel next-card">' +
+        '<span class="label" style="margin:0">次回のご予約</span>' +
+        '<b>' + esc(b.dateLabel) + ' ' + esc(b.start) + ' 〜 ' + esc(b.end) + '</b>' +
+        '<div>' + esc(d ? d.name : '') + '</div>' + mlist(b.menus) +
+        (b.trimmer ? '<div class="hint">ご指名： ' + esc(b.trimmer) + '</div>' : '') +
+        '<div class="row-btns"><button type="button" class="btn btn--ghost danger" ' +
+          'data-cancel="' + esc(b.bookingId) + '">キャンセル</button></div>' +
+      '</section>';
+    }).join('') || '<div class="notice">ご予約はまだありません。</div>';
+    $('myRequests').innerHTML = (my.requests || []).map(function (r) {
+      var d = dogById(r.dogId);
+      var slots = [r.slot1, r.slot2, r.slot3].filter(Boolean).join('、');
+      return '<section class="panel">' +
+        '<span class="label" style="margin:0">予約リクエスト</span>' +
+        '<div style="margin:4px 0 2px; font-weight:700">' + esc(d ? d.name : '') + '</div>' +
+        '<div class="hint">' + esc(slots) + '</div>' + mlist(r.menus) +
+        '<div class="hint">' + esc(r.status) + ' ／ ' + esc(r.created) + '</div>' +
+      '</section>';
+    }).join('');
+    $('myDogs').innerHTML = my.dogs.map(function (d, i) {
+      return (i ? '<div class="rule" style="margin:10px 0"></div>' : '') +
+        '<div class="total-row"><b>' + esc(d.name) + '</b><span class="hint" style="margin:0">' +
+        esc(d.breed) + ' ／ ' + esc(d.weight) + 'kg ／ ' + esc(d.sex) + '</span></div>';
+    }).join('');
+  }
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-cancel]') : null;
+    if (b) {
+      if (!window.confirm('このご予約をキャンセルします。よろしいですか？')) return;
+      return call('cancelBooking', [auth.customerId, auth.tel4, b.getAttribute('data-cancel')],
+        function () { loadMyPage(auth.lineUserId, false); }, 'キャンセルしています');
+    }
+  });
+
+  $('toMenu').addEventListener('click', function () {
+    if (!my.dogs.length) return fail({ message: 'わんちゃんが登録されていません。店舗までお問い合わせください。' });
+    sel = { dogId: my.dogs[0].dogId, menus: [], trimmer: '', date: '', start: '', candidates: [] };
+    loadMenus();
+  });
+
+  function loadMenus() {
+    call('getBookMenus', [auth.customerId, auth.tel4, sel.dogId], function (res) {
+      cat = res; monthCache = {}; renderMenus(); show('menu');
+    });
+  }
+
+  function renderMenus() {
+    $('mStore').textContent = cat.store;
+    $('mPriceFor').textContent = cat.dog.breed + ' ' + cat.dog.weight + 'kg の料金';
+    $('dogChoices').innerHTML = my.dogs.map(function (d, i) {
+      return '<div class="choice"><input type="radio" name="dog" id="dg' + i + '" value="' + esc(d.dogId) + '"' +
+        (d.dogId === sel.dogId ? ' checked' : '') + '>' +
+        '<label for="dg' + i + '"><span>' + esc(d.name) +
+        ' <span class="sub">' + esc(d.breed) + ' ／ ' + esc(d.weight) + 'kg</span></span></label></div>';
+    }).join('');
+    $('dogPick').hidden = my.dogs.length < 2;
+    $('menuList').innerHTML = cat.categories.map(function (g, ci) {
+      return '<div class="cat">' + esc(g.category) + '</div>' + g.items.map(function (it, j) {
+        var id = 'mi_' + ci + '_' + j;
+        var right = (it.durationMin ? hours(it.durationMin) + ' ／ ' : '') + yen(it.fee);
+        return '<div class="choice"><input type="checkbox" id="' + id + '" value="' + esc(it.name) + '"' +
+          (sel.menus.indexOf(it.name) !== -1 ? ' checked' : '') + ' data-menu>' +
+          '<label for="' + id + '"><span>' + esc(it.name) + '</span>' +
+          '<span class="amt">' + esc(right) + '</span></label></div>';
+      }).join('');
+    }).join('');
+    $('trimChoices').innerHTML =
+      '<div class="choice"><input type="radio" name="trim" id="tr0" value=""' +
+        (sel.trimmer ? '' : ' checked') + '><label for="tr0">指名なし</label></div>' +
+      cat.trimmers.map(function (t, i) {
+        return '<div class="choice"><input type="radio" name="trim" id="tr' + (i + 1) + '" value="' + esc(t.name) + '"' +
+          (sel.trimmer === t.name ? ' checked' : '') + '>' +
+          '<label for="tr' + (i + 1) + '"><span>' + esc(t.name) + '</span>' +
+          '<span class="amt">指名料 ' + yen(t.fee) + '</span></label></div>';
+      }).join('');
+    $('trimPick').hidden = !cat.trimmers.length;
+    refreshQuote();
+  }
+
+  $('dogChoices').addEventListener('change', function (e) {
+    if (e.target.name !== 'dog') return;
+    sel.dogId = e.target.value; sel.menus = []; sel.date = ''; sel.start = '';
+    loadMenus();
+  });
+
+  function readSelection() {
+    sel.menus = [].slice.call(document.querySelectorAll('[data-menu]:checked')).map(function (i) { return i.value; });
+    var t = document.querySelector('input[name="trim"]:checked');
+    sel.trimmer = t ? t.value : '';
+    sel.date = ''; sel.start = ''; sel.candidates = [];
+  }
+
+  $('menuList').addEventListener('change', function () { readSelection(); refreshQuote(); });
+  $('trimChoices').addEventListener('change', function () { readSelection(); refreshQuote(); });
+
+  function localQuote() {
+    var index = {};
+    cat.categories.forEach(function (g) {
+      g.items.forEach(function (it) { index[it.name] = it; });
+    });
+    var total = 0, minutes = 0, unpriced = false;
+    sel.menus.forEach(function (n) {
+      var it = index[n];
+      if (!it) return;
+      if (it.fee === null) unpriced = true; else total += it.fee;
+      minutes += it.durationMin;
+    });
+    if (minutes <= 0) minutes = cat.minDuration || 30;
+    var t = cat.trimmers.filter(function (x) { return x.name === sel.trimmer; })[0];
+    if (t) total += t.fee;
+    return { total: total, durationMin: minutes, hasUnpriced: unpriced };
+  }
+
+  function refreshQuote() {
+    readSelection();
+    if (!sel.menus.length) { $('mTotal').textContent = 'メニューをお選びください'; return; }
+    var q = localQuote();
+    $('mTotal').textContent = hours(q.durationMin) + ' ／ ' + (q.hasUnpriced ? '一部 要相談' : yen(q.total));
+  }
+
+  $('toDate').addEventListener('click', function () {
+    readSelection();
+    if (!sel.menus.length) return fail({ message: 'メニューを1つ以上お選びください。' });
+    sel.candidates = []; monthCache = {}; cur = null;
+    enterDateStep(0);
+  });
+
+  function loadMonth(autoHops, afterDone) {
+    var key = cur.y + '-' + cur.m;
+    function done(res) {
+      limit = { y: res.limitYear, m: res.limitMonth };
+      renderCal(res); show('date'); prefetchNext();
+      if (autoHops > 0) autoSelect(autoHops);
+      if (afterDone) afterDone();
+    }
+    if (monthCache[key]) { done(monthCache[key]); return; }
+    call('getBookMonth', [auth.customerId, auth.tel4, sel.dogId, sel.menus, sel.trimmer, cur.y, cur.m],
+      function (res) { monthCache[key] = res; done(res); }, '空きを調べています');
+  }
+
+  function autoSelect(hops) {
+    var res = monthCache[cur.y + '-' + cur.m];
+    var keys = Object.keys(res.days).sort().filter(function (k) { return res.days[k].starts.length; });
+    if (keys.length) { selectDay(keys[0], true); return; }
+    if (hops <= 1 || !canGo(1)) return;
+    cur.m++; if (cur.m > 12) { cur.m = 1; cur.y++; }
+    loadMonth(hops - 1);
+  }
+
+  function canGo(dir) {
+    var y = cur.y, m = cur.m + dir;
+    if (m > 12) { m = 1; y++; } else if (m < 1) { m = 12; y--; }
+    var n = new Date();
+    if (y * 12 + m < n.getFullYear() * 12 + n.getMonth() + 1) return false;
+    if (limit && y * 12 + m > limit.y * 12 + limit.m) return false;
+    return true;
+  }
+
+  function prefetchNext() {
+    if (!canGo(1)) return;
+    var y = cur.y, m = cur.m + 1;
+    if (m > 12) { m = 1; y++; }
+    var key = y + '-' + m;
+    if (monthCache[key]) return;
+    gasApi('getBookMonth', [auth.customerId, auth.tel4, sel.dogId, sel.menus, sel.trimmer, y, m])
+      .then(function (res) { monthCache[key] = res; }).catch(function () {});
+  }
+
+  $('prevM').addEventListener('click', function () {
+    if (!canGo(-1)) return;
+    cur.m--; if (cur.m < 1) { cur.m = 12; cur.y--; }
+    sel.date = ''; sel.start = ''; loadMonth(0);
+  });
+  $('nextM').addEventListener('click', function () {
+    if (!canGo(1)) return;
+    cur.m++; if (cur.m > 12) { cur.m = 1; cur.y++; }
+    sel.date = ''; sel.start = ''; loadMonth(0);
+  });
+
+  function renderCal(res) {
+    $('ym').textContent = res.year + '年 ' + res.month + '月';
+    var first = new Date(res.year, res.month - 1, 1);
+    var last  = new Date(res.year, res.month, 0).getDate();
+    var html = '';
+    for (var i = 0; i < first.getDay(); i++) html += '<span></span>';
+    for (var d = 1; d <= last; d++) {
+      var key = res.year + '/' + ('0' + res.month).slice(-2) + '/' + ('0' + d).slice(-2);
+      var info = res.days[key] || { mark: '×', starts: [] };
+      var cls  = info.mark === '○' ? 'ok' : info.mark === '△' ? 'few' : 'no';
+      var dis  = info.starts.length ? '' : ' disabled';
+      html += '<button type="button" data-date="' + key + '"' + dis +
+              ' aria-pressed="' + (sel.date === key) + '">' + d +
+              '<span class="mk ' + cls + '">' + info.mark + '</span></button>';
+    }
+    $('cal').innerHTML = html;
+    $('slotPanel').hidden = true;
+    $('dateNext').disabled = true;
+    $('slotDur').textContent = '所要 ' + hours(res.durationMin);
+    $('prevM').disabled = !canGo(-1);
+    $('nextM').disabled = !canGo(1);
+  }
+
+  function selectDay(key, pickFirst, preselectedStart) {
+    var res = monthCache[cur.y + '-' + cur.m];
+    var info = res.days[key];
+    if (!info || !info.starts.length) return;
+    sel.date = key; sel.start = '';
+    [].slice.call($('cal').children).forEach(function (x) {
+      if (x.getAttribute) x.setAttribute('aria-pressed', x.getAttribute('data-date') === key);
+    });
+    var p = key.split('/');
+    var dt = new Date(+p[0], +p[1] - 1, +p[2]);
+    $('slotDay').textContent = (+p[1]) + '月' + (+p[2]) + '日（' + '日月火水木金土'.charAt(dt.getDay()) + '） の開始時刻';
+    $('slots').innerHTML = info.starts.map(function (t, i) {
+      var pressed = preselectedStart ? (t === preselectedStart) : (pickFirst && i === 0);
+      return '<button type="button" data-start="' + t + '" aria-pressed="' + pressed + '">' + t + '</button>';
+    }).join('');
+    $('slotPanel').hidden = false;
+    if (preselectedStart && info.starts.indexOf(preselectedStart) !== -1) {
+      sel.start = preselectedStart; $('dateNext').disabled = false;
+    } else if (pickFirst) {
+      sel.start = info.starts[0]; $('dateNext').disabled = false;
+    } else { $('dateNext').disabled = true; }
+  }
+
+  $('cal').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-date]') : null;
+    if (!b || b.disabled) return;
+    selectDay(b.getAttribute('data-date'), false);
+    $('slotPanel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  $('slots').addEventListener('click', function (e) {
+    var b = e.target.closest ? e.target.closest('[data-start]') : null;
+    if (!b) return;
+    sel.start = b.getAttribute('data-start');
+    [].slice.call($('slots').children).forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    $('dateNext').disabled = false;
+  });
+
+  var CAND_LABELS = ['第1希望', '第2希望', '第3希望'];
+
+  function enterDateStep(step) {
+    candStep = step;
+    var saved = sel.candidates[step] || null;
+    sel.date = saved ? saved.date : '';
+    sel.start = saved ? saved.start : '';
+    updatePrevCands();
+    var n = new Date();
+    if (!cur) cur = { y: n.getFullYear(), m: n.getMonth() + 1 };
+    if (saved) { var p = saved.date.split('/'); cur = { y: +p[0], m: +p[1] }; }
+    loadMonth(step === 0 && !saved ? 3 : 0, function () {
+      if (saved) selectDay(saved.date, false, saved.start);
+      updateDateButtons();
+    });
+  }
+
+  function updatePrevCands() {
+    if (candStep === 0) { $('prevCands').hidden = true; return; }
+    var html = '';
+    for (var i = 0; i < candStep; i++) {
+      if (sel.candidates[i]) {
+        html += '<div class="cand-item"><span class="cand-no">' + CAND_LABELS[i] + '</span>' +
+          '<span class="cand-body">' + esc(dateLabel(sel.candidates[i].date)) + ' ' + esc(sel.candidates[i].start) + '</span></div>';
+      }
+    }
+    $('prevCandList').innerHTML = html;
+    $('prevCands').hidden = false;
+  }
+
+  function updateDateButtons() {
+    if (candStep < 2) {
+      $('dateNext').textContent = '次へ（' + DATE_TITLES[candStep + 1] + '）';
+    } else { $('dateNext').textContent = '確認へ進む'; }
+    $('dateNext').disabled = !sel.date || !sel.start;
+    $('dateBack').textContent = candStep === 0 ? 'メニューを選び直す' : CAND_LABELS[candStep - 1] + 'を選び直す';
+  }
+
+  function isDuplicateCandidate(date, start) {
+    for (var i = 0; i < sel.candidates.length; i++) {
+      if (i === candStep) continue;
+      if (sel.candidates[i] && sel.candidates[i].date === date && sel.candidates[i].start === start) return true;
+    }
+    return false;
+  }
+
+  $('dateNext').addEventListener('click', function () {
+    if (!sel.date || !sel.start) return fail({ message: '日時をお選びください。' });
+    if (isDuplicateCandidate(sel.date, sel.start)) {
+      return fail({ message: '同じ日時が他の候補に選ばれています。別の日時をお選びください。' });
+    }
+    sel.candidates[candStep] = { date: sel.date, start: sel.start };
+    if (candStep < 2) { enterDateStep(candStep + 1); }
+    else {
+      call('getQuote', [auth.customerId, auth.tel4, sel.dogId, sel.menus, sel.trimmer], function (q) {
+        renderConfirm(q); show('confirm');
+      });
+    }
+  });
+
+  $('dateBack').addEventListener('click', function (e) {
+    e.preventDefault();
+    if (candStep > 0) {
+      if (sel.date && sel.start) sel.candidates[candStep] = { date: sel.date, start: sel.start };
+      enterDateStep(candStep - 1);
+    } else { show('menu'); }
+  });
+
+  $('backToDate').addEventListener('click', function (e) { e.preventDefault(); enterDateStep(2); });
+
+  function kv(k, v, cls) {
+    return '<div class="kv"><dt>' + esc(k) + '</dt><dd' + (cls ? ' class="' + cls + '"' : '') + '>' + v + '</dd></div>';
+  }
+  function endOf(start, min) {
+    var p = start.split(':'), t = (+p[0]) * 60 + (+p[1]) + min;
+    return ('0' + Math.floor(t / 60)).slice(-2) + ':' + ('0' + (t % 60)).slice(-2);
+  }
+  function dateLabel(key) {
+    var p = key.split('/'), d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return (+p[1]) + '月' + (+p[2]) + '日（' + '日月火水木金土'.charAt(d.getDay()) + '）';
+  }
+
+  function summaryHtml(q, withTotal) {
+    var d = cat.dog;
+    var candHtml = sel.candidates.map(function (c, i) {
+      return esc(CAND_LABELS[i]) + '：' + esc(dateLabel(c.date)) + ' ' + esc(c.start) + ' 〜 ' + esc(endOf(c.start, q.durationMin));
+    }).join('<br>');
+    return kv('店舗', esc(cat.store)) +
+      kv('ご希望日時', candHtml, 'big') +
+      kv('わんちゃん', esc(d.name) + '（' + esc(d.breed) + ' ' + esc(d.weight) + 'kg）') +
+      kv('メニュー', mlist(q.lines.map(function (l) { return l.name; }))) +
+      kv('担当', q.trimmer ? esc(q.trimmer) + '（指名料 ' + yen(q.nominateFee) + '）' : '指名なし') +
+      kv('所要時間', esc(hours(q.durationMin))) +
+      (withTotal ? kv('合計', q.hasUnpriced ? '一部 要相談' : yen(q.total), 'big') : '');
+  }
+
+  function renderConfirm(q) { $('cfList').innerHTML = summaryHtml(q, true); }
+
+  $('doBook').addEventListener('click', function () {
+    call('submitBookingRequest', [{
+      customerId: auth.customerId, tel4: auth.tel4, dogId: sel.dogId,
+      menus: sel.menus, trimmer: sel.trimmer, candidates: sel.candidates,
+      message: $('msg').value, lineUserId: (auth.lineUserId || ''),
+    }], function (res) {
+      var candLines = (res.candidates || []).map(function (c, i) {
+        return esc(CAND_LABELS[i]) + '：' + esc(c.dateLabel) + ' ' + esc(c.start);
+      }).join('<br>');
+      $('doneMsg').innerHTML = esc(res.dog.name) + 'ちゃんのリクエストを承りました。<br>スタッフが確認のうえ、改めてご連絡いたします。';
+      $('doneList').innerHTML =
+        kv('ご希望日時', candLines, 'big') +
+        kv('店舗', esc(res.store)) +
+        kv('わんちゃん', esc(res.dog.name) + '（' + esc(res.dog.breed) + ' ' + esc(res.dog.weight) + 'kg）') +
+        kv('メニュー', mlist(res.lines.map(function (l) { return l.name; }))) +
+        kv('担当', res.trimmer ? esc(res.trimmer) : '指名なし') +
+        kv('合計', res.hasUnpriced ? '一部 要相談' : yen(res.total), 'big');
+      $('doneHead').textContent = '予約リクエストを承りました';
+      $('s-done').hidden = false;
+      window.scrollTo(0, 0);
+    }, 'リクエストを送信しています');
+  });
+
+  $('doneHome').addEventListener('click', function () {
+    $('s-done').hidden = true;
+    loadMyPage(auth.lineUserId, false);
+  });
+
+  // 起動
+  if (EXTRA.lineUserId) {
+    loadMyPage(EXTRA.lineUserId, true);
+  } else {
+    var lineSaved = null;
+    try { lineSaved = JSON.parse(localStorage.getItem(LINE_KEY) || 'null'); } catch (e) {}
+    if (lineSaved && lineSaved.lineUserId) { loadMyPage(lineSaved.lineUserId, true); }
+    else { show('login'); }
+  }
+})();
+}
+</script>
+</body>
+</html>
