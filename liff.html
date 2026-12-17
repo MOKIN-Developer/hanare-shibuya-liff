@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>犬猫生活 トリミングサロン</title>
+<style>
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; background: #f5f5f5; }
+  .card { text-align: center; padding: 40px 24px; }
+  .spinner { width: 32px; height: 32px; border: 3px solid #e0e0e0; border-top-color: #06c755; border-radius: 50%; animation: spin .8s linear infinite; margin: 0 auto 16px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .msg { font-size: 14px; color: #666; }
+  .err { color: #c00; font-size: 13px; margin-top: 12px; word-break: break-all; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="spinner" id="spinner"></div>
+  <p class="msg" id="msg">LINE連携中…</p>
+  <p class="err" id="err" hidden></p>
+</div>
+
+<script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+<script>
+(function () {
+  var GAS_URL = 'https://script.google.com/a/macros/inuneko-seikatsu.co.jp/s/AKfycbxqqZwNOgQ9mivW-R2x1bu0qjCmERB3g2SrSkjwudJSch0WJKzvciDaFb-zD1M_8n1LpA/exec';
+
+  var LIFF_IDS = {
+    book:  '2012485628-mz1Xh5km',
+    karte: '2012485628-BLFFlVi8'
+  };
+
+  var params = new URLSearchParams(location.search);
+  var page  = params.get('page') || 'book';
+  var store = params.get('store') || '';
+  var liffId = LIFF_IDS[page] || LIFF_IDS.book;
+
+  function showError(msg) {
+    document.getElementById('spinner').hidden = true;
+    document.getElementById('msg').textContent = 'エラーが発生しました';
+    var el = document.getElementById('err');
+    el.textContent = msg;
+    el.hidden = false;
+  }
+
+  liff.init({ liffId: liffId }).then(function () {
+    if (!liff.isLoggedIn()) {
+      liff.login();
+      return;
+    }
+    return liff.getProfile();
+  }).then(function (profile) {
+    if (!profile) return;
+    document.getElementById('msg').textContent = profile.displayName + ' さん、ページを読み込んでいます…';
+
+    var url = GAS_URL
+      + '?page=' + encodeURIComponent(page)
+      + '&store=' + encodeURIComponent(store)
+      + '&lineUserId=' + encodeURIComponent(profile.userId)
+      + '&lineDisplayName=' + encodeURIComponent(profile.displayName);
+    window.location.href = url;
+  }).catch(function (err) {
+    showError(String(err.message || err));
+  });
+})();
+</script>
+</body>
+</html>
